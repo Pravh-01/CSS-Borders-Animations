@@ -1,0 +1,155 @@
+*
+{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: 'Lucidas', sans-serif;
+}
+
+body
+{
+   overflow: hidden;
+   background: #111;
+}
+
+.form
+{
+   position: relative;
+   width: 100%;
+   height: 100%;
+   padding: 40px;
+}
+
+.form h2
+{
+   position: relative;
+   text-align: center;
+   color: white;
+   font-size: 24px;
+   font-weight: 600;
+   letter-spacing: 1px;
+   margin-bottom: 40px;
+}
+
+.form h2::before
+{
+   content: '';
+   position: absolute;
+   bottom: -10px;
+   width: 80px;
+   height: 4px;
+   background: white;
+}
+
+.form .inputbox
+{
+   width: 100%;
+   margin-top: 20px;
+}
+
+.form .inputbox input
+{
+   width: 100%;
+   background: rgba(255, 255, 255, 0.2);
+   border: none;
+   outline: none;
+   padding: 13px 23px;
+   border-radius: 13px;
+   border: 1px solid rgba(255, 255, 255, 0.5);
+   border-right: 1px solid rgba(255, 255, 255, 0.2);
+   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+   font-size: 16px;
+   letter-spacing: 1px;
+   color: #fff;
+   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form .inputbox input::placeholder
+{
+   color: #fff;
+}
+
+.form .inputbox input[type="submit"]
+{
+   background: #fff;
+   color: #666;
+   cursor: pointer;
+   margin-bottom: 20px;
+   font-weight: 600;
+}
+
+.forgot
+{
+   margin-top: 5px;
+   color: #fff;
+}
+
+.forgot a
+{
+   color: #fff;
+   font-weight: 600;
+}
+.container
+{
+   top:150px;
+   margin: 0 auto;
+   position:relative;
+   width: 400px;
+   padding: 2em;
+   border-radius: 17px;
+   justify-content: center;
+   align-items: center;
+   background: #252525;
+}
+.container::after, .container::before
+{
+   
+   content: '';
+   position: absolute;
+   height: 100%;
+   width: 100%;
+   top: 50%;
+   left: 50%;
+
+   /*background-image: conic-gradient(from var(--angle),
+   transparent 0%, aqua,
+   transparent 20%, fuchsia,
+   transparent 40%, lime,
+   transparent 60%, aqua,
+   transparent 80%, fuchsia);*/
+
+      background: repeating-conic-gradient(from var(--angle), 
+      aqua 0%, 
+      aqua 5%, 
+      transparent 5%, 
+      transparent 15%, 
+      aqua 50%);
+   
+   border-radius: 17px;
+   translate: -50% -50%;
+   z-index: -1;
+   padding: 5px;
+   animation: spin 3s linear infinite;
+}
+.container::before
+{
+   filter: blur(3rem);
+   opacity: 0.5;
+
+}
+@keyframes spin {
+   from
+   {
+      --angle: 0deg;
+   }
+   to
+   {
+      --angle: 360deg;
+   }
+}
+@property --angle
+{
+   syntax: "<angle>";
+   initial-value: 0deg;
+   inherits: false;
+}
